@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Questboard — Gamify Your Life</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🏆 Questboard</h1>
+    <div id="profile">
+      <canvas id="avatar" width="96" height="96" title="Your avatar"></canvas>
+      <div id="lvlwrap">
+        <div id="level">Lv 1</div>
+        <div id="xpbar">
+          <div id="xpfill" style="width:0%"></div>
+        </div>
+        <div id="xpstats"><span id="xptotal">0</span> XP • <span id="xpnext">100</span> to next</div>
+        <div id="coins">🪙 0</div>
+        <div class="row inline-buttons">
+          <button id="openStory" class="primary">📜 Story</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="today">
+      <h2>Daily Quests</h2>
+      <div class="hint">Pick up to 3 focus quests for today. Completing others still gives XP.</div>
+      <div id="daily-quests" class="chips"></div>
+      <button id="reroll">🎲 Reroll Suggestions</button>
+    </section>
+
+    <section id="tasks">
+      <h2>All Quests</h2>
+      <div class="filters">
+        <select id="filterCat" aria-label="Filter category">
+          <option value="all">All</option>
+          <option value="Health">Health</option>
+          <option value="Work">Work</option>
+          <option value="Home">Home</option>
+          <option value="Family">Family</option>
+          <option value="Personal">Personal</option>
+        </select>
+        <select id="filterFreq" aria-label="Filter frequency">
+          <option value="all">All Frequencies</option>
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+          <option value="once">One‑time</option>
+        </select>
+      </div>
+      <input id="search" placeholder="Search quests…" inputmode="search">
+      <div id="tasklist"></div>
+    </section>
+
+    <section id="add">
+      <h2>New Quest</h2>
+      <div class="row">
+        <input id="newTitle" placeholder="Quest name (e.g., 7,000 steps)" autocomplete="off">
+        <input id="newXP" type="number" min="1" max="500" value="20" title="XP" inputmode="numeric">
+      </div>
+      <div class="row">
+        <select id="newCat">
+          <option>Health</option>
+          <option>Work</option>
+          <option>Home</option>
+          <option>Family</option>
+          <option>Personal</option>
+        </select>
+        <select id="newFreq">
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+          <option value="once">One‑time</option>
+        </select>
+        <button id="addQuest" class="primary">Add Quest</button>
+      </div>
+    </section>
+
+    <section id="avatarSection">
+      <h2>Avatar (Retro Pixel)</h2>
+      <div class="row wrap">
+        <button id="prevPalette">◀ Palette</button>
+        <div id="paletteName" class="pill">Classic</div>
+        <button id="nextPalette">Palette ▶</button>
+        <button id="toggleHat">Toggle Hat</button>
+        <button id="togglePet">Toggle Pet</button>
+      </div>
+      <div class="hint">Earn 🪙 coins by completing quests (≈ 1 coin per 10 XP). Spend them in the Shop.</div>
+    </section>
+
+    <section id="shop">
+      <h2>Shop</h2>
+      <div id="shopItems" class="shop"></div>
+    </section>
+
+    <section id="badges">
+      <h2>Badges</h2>
+      <div id="badgewrap" class="badges"></div>
+    </section>
+
+    <section id="settings">
+      <h2>Settings</h2>
+      <label class="tap"><input type="checkbox" id="grace"> 1 grace day per week</label><br>
+      <label class="tap"><input type="checkbox" id="gentle"> Gentle mode (streaks don’t break)</label><br>
+      <div class="row wrap">
+        <button id="exportBtn">Export Save</button>
+        <label class="filebtn">
+          Import Save <input type="file" id="importFile" accept="application/json">
+        </label>
+        <button id="resetBtn">Reset All</button>
+      </div>
+      <div class="hint">Tip: Add to Home Screen for an app-like experience. Works offline after first load.</div>
+    </section>
+
+    <footer>
+      <div id="msg"></div>
+    </footer>
+  </main>
+
+  <!-- Story Modal -->
+  <div id="storyModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modalContent">
+      <canvas id="storyCanvas" width="256" height="160"></canvas>
+      <div id="storyText"></div>
+      <div class="row wrap center">
+        <button id="storyPrev">◀ Previous</button>
+        <button id="storyReplay">Replay</button>
+        <button id="storyNext">Next ▶</button>
+        <button id="storyClose" class="primary">Close</button>
+      </div>
+      <div id="storyReward" class="pill"></div>
+      <audio id="storyAudio" preload="auto" playsinline loop></audio>
+      <div id="audioHint" class="hint small hidden">Tap any button to enable sound</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
